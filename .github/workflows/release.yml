@@ -1,0 +1,158 @@
+# EntryNav2 CarPlay HUD Wide View release: the MINI custom CarPlay HUD source (1.6.5 + the MINI patch chain) with CarPlay HUD Wide
+# View's renderer (device/hud_wide.py at the pinned tag below), built for EntryNav2 on the installer's en2hud transport with Wide View's
+# instances (en2wv/), packed in the en2hud payload format so the app's "EntryNav2 CarPlay HUD" tab installs it with the same engine
+# (asset mini-en2hud-payload-V<version>.zip + SHA256SUMS.txt, tag en2wv-V<version>).
+# Triggers: a change of VERSION on main, or a manual run.
+name: EntryNav2 CarPlay HUD Wide View release
+
+on:
+  push:
+    branches: [main]
+    paths: ['VERSION']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "version (e.g. 0.1.0-beta.2); empty = VERSION"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: en2wv-release
+  cancel-in-progress: false
+
+env:
+  WIDEVIEW_REF: v0.2.0-beta.24
+  CERARY: cerary/mini-entrynav2-carplay-hud
+  CERARY_PINNED: 459a39beab343bfddbe206394cb545cf1e1c21a7
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Checkout CarPlay HUD Wide View (pinned)
+        uses: actions/checkout@v4
+        with:
+          repository: shinjy0720/carplay-hud-wide-view
+          ref: ${{ env.WIDEVIEW_REF }}
+          path: wv
+
+      - name: Checkout MINI-Custom-App-Installer (tools/en2hud, the base)
+        uses: actions/checkout@v4
+        with:
+          repository: shinjy0720/MINI-Custom-App-Installer
+          path: installer
+
+      - name: Checkout Carplay_Hud_Custom (the MINI patch chain, upstream zips)
+        uses: actions/checkout@v4
+        with:
+          repository: shinjy0720/Carplay_Hud_Custom
+          path: cphc
+
+      - name: Checkout AA_HUD_CUSTOM (apply-hud-patches.sh)
+        uses: actions/checkout@v4
+        with:
+          repository: shinjy0720/AA_HUD_CUSTOM
+          path: aac
+
+      - name: Overlay the split-out sources on the installer checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp -r cphc/patch cphc/upstream installer/
+          cp cphc/.github/workflows/build-hud-release.yml installer/.github/workflows/build-hud-release.yml
+          cp -r aac/tools/nbt-aahud installer/tools/
+
+      - name: Clone cerary (vmost API header)
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone -q "https://github.com/$CERARY" cerary
+          git -C cerary checkout -q "$CERARY_PINNED"
+
+      - name: Install Zig 0.17.1
+        uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.1
+
+      - name: Toolchain
+        run: sudo apt-get update -q && sudo apt-get install -y -q zip mksh qemu-user libc6-armhf-cross >/dev/null
+
+      - name: Version
+        shell: bash
+        run: |
+          V="${{ github.event.inputs.version }}"
+          [ -n "$V" ] || V="$(tr -d ' \r\n' < VERSION)"
+          case "$V" in [0-9]*.[0-9]*.[0-9]*) ;; *) echo "version: $V"; exit 1 ;; esac
+          echo "VER=$V" >> "$GITHUB_ENV"
+
+      - name: Host tests (fake vmostd + HUD): Wide View, and en2hud's own test with en2_wide_off
+        shell: bash
+        run: |
+          set -euo pipefail
+          T=$(mktemp -d); mkdir -p "$T/sw" "$T/tmp"
+          EN2_SW_DIR="$T/sw" EN2_TMP_DIR="$T/tmp" EN2_FAKE_VMOST="$PWD/installer/tools/en2hud/test/fake_vmost.c" \
+            bash en2wv/build.sh installer cerary wv "$T/dist" test native
+          timeout 200 python3 en2wv/test/test_wide.py "$T/dist/en2hud/bin/mini_hud" "$T/sw" "$T/tmp"
+          rm -rf "$T/sw" "$T/tmp"; mkdir -p "$T/sw" "$T/tmp"; touch "$T/sw/en2_wide_off"
+          timeout 200 python3 installer/tools/en2hud/test/run_test.py "$T/dist/en2hud/bin/mini_hud" "$T/sw" "$T/tmp"
+
+      - name: ARM test (the car's target, glibc, under qemu)
+        shell: bash
+        run: |
+          set -euo pipefail
+          T=$(mktemp -d); mkdir -p "$T/sw" "$T/tmp"
+          EN2_SW_DIR="$T/sw" EN2_TMP_DIR="$T/tmp" EN2_FAKE_VMOST="$PWD/installer/tools/en2hud/test/fake_vmost.c" \
+            bash en2wv/build.sh installer cerary wv "$T/dist" test
+          B="$T/dist/en2hud/bin"
+          mv "$B/mini_hud" "$B/mini_hud.arm"
+          printf '#!/bin/sh\nexec qemu-arm -L /usr/arm-linux-gnueabihf %s "$@"\n' "$B/mini_hud.arm" > "$B/mini_hud"
+          chmod +x "$B/mini_hud"
+          timeout 300 python3 en2wv/test/test_wide.py "$B/mini_hud" "$T/sw" "$T/tmp"
+
+      - name: Build for EntryNav2 (ARMv7, stub link)
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf out && mkdir -p out
+          bash en2wv/build.sh installer cerary wv out "V${VER}"
+          if strings out/en2hud/bin/mini_hud | grep -E 'rw/carplaymenu|/dev/shmem/'; then echo "NBT path left"; exit 1; fi
+
+      - name: Assemble payload
+        shell: bash
+        run: |
+          set -euo pipefail
+          P=out/en2hud
+          printf 'V%s\n' "$VER" > "$P/VERSION.txt"
+          cp README.md "$P/README.md"
+          cp installer/tools/art_pf/NOTICE-art.txt "$P/"
+          unzip -p installer/upstream/nbtevo-carplay-advanced-1.6.5.zip '*/LICENSE' > "$P/LICENSE" 2>/dev/null || true
+          cat > "$P/NOTICE.txt" <<NOTICE
+          EntryNav2 CarPlay HUD Wide View $VER for the MINI Custom App Installer. Not for sale.
+          - mini_hud: the HUD drawing of nbtevo-carplay-advanced 1.6.5 (src/hud.h, src/rghook.c, (c) st1ng, PolyForm Noncommercial 1.0.0)
+            with the MINI Custom patches and CarPlay HUD Wide View's junction view picture (shinjy0720/carplay-hud-wide-view
+            $WIDEVIEW_REF, device/), on the installer's EntryNav2 transport (tools/en2hud). The HUD set-up sequence and OpTypes follow
+            cerary's hud_bridge (mini-entrynav2-carplay-hud @ $CERARY_PINNED, PolyForm Noncommercial 1.0.0).
+          - OEM libraries (libvmost*) NOT included: linked against symbol-only stubs, loaded from the head unit's /usr/local/lib.
+          - Turn/lane pictures: see NOTICE-art.txt.
+          Required Notice: CarPlay->OEM MOST HUD core (c) 2026 cerary (https://github.com/$CERARY)
+          NOTICE
+          cd out
+          zip -r -q "mini-en2hud-payload-V${VER}.zip" en2hud
+          sha256sum "mini-en2hud-payload-V${VER}.zip" | tee SHA256SUMS.txt
+          ls -la en2hud en2hud/bin
+
+      - name: Publish release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="en2wv-V${VER}"
+          gh release create "$TAG" "out/mini-en2hud-payload-V${VER}.zip" "out/SHA256SUMS.txt" --repo "$GITHUB_REPOSITORY" \
+            --prerelease --target "$GITHUB_SHA" \
+            --title "EntryNav2 CarPlay HUD Wide View V${VER}" \
+            --notes "CarPlay HUD Wide View(교차로 칸 한 장 그림: 화살표·거리·도로명·도착시간·차선)를 EntryNav2 HUD 에. cerary 렌더러(hud_bridge) 자리에서 돌고, 제거하면 cerary 렌더러로 돌아감. HUD 가 TopFrame3/교차로 칸을 안 주면 en2hud 그림으로. 앱 'EntryNav2 CarPlay HUD' 탭 ③에서 RAM 설치로 먼저 시험. 시험 단계(실차 확인 전). Wide View ${WIDEVIEW_REF}."
