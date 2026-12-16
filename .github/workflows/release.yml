@@ -89,7 +89,7 @@ jobs:
           case "$V" in [0-9]*.[0-9]*.[0-9]*) ;; *) echo "version: $V"; exit 1 ;; esac
           echo "VER=$V" >> "$GITHUB_ENV"
 
-      - name: Host tests (fake vmostd + HUD): Wide View, and en2hud's own test with en2_wide_off
+      - name: Host tests (fake vmostd + HUD) - Wide View, and en2hud's own test with en2_wide_off
         shell: bash
         run: |
           set -euo pipefail
