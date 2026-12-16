@@ -81,6 +81,13 @@ jobs:
       - name: Toolchain
         run: sudo apt-get update -q && sudo apt-get install -y -q zip mksh qemu-user libc6-armhf-cross >/dev/null
 
+      - name: Wide View's generated pictures and glyphs (device/wideview_assets.h)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet pillow
+          cd wv && tools/fetch_fonts.sh && python3 device/gen_assets.py
+
       - name: Version
         shell: bash
         run: |
