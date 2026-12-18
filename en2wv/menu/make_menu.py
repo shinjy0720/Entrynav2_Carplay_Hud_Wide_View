@@ -29,25 +29,47 @@ MENU = [
     ('top', 'CP HUD 고급설정', [
         ('check', 'hud_guidance', True, 'CarPlay 길안내 HUD에 표시'),
         ('sub', 'wide', 'Wide View (HUD)'),
-        ('sub', 'mid', '경로 없을 때 가운데 화면'),
         ('sub', 'car', '차종·HUD 종류'),
         ('check', 'hud_debug', True, 'HUD 디버그 로그'),
     ]),
+    # beta.4 (the user 12/18: as NBT Evo's Wide View 0.2.0-beta.64: 경로 안내중 / 안심 주행중, each 상단 표시 / 하단 표시). The
+    # EntryNav2 renderer (the 1.6 glue) has one switch for the cameras and one for the song, with and without a route: those two
+    # stay in the common part, marked so
     ('wide', 'Wide View (HUD)', [
         ('check', 'en2_wide_off', False, 'Wide View 화면'),
-        ('check', 'hud_eta_off', False, '도착시간·남은거리'),
-        ('check', 'hud_lanes_off', False, '차로 안내'),
-        ('check', 'hud_offnavi_off', False, '경로 없을 때 동·도로·주행시간'),
-        ('check', 'hud_song_off', False, '곡이 바뀌면 가수 - 제목 5초'),
+        ('check', 'hud_adas', True, '과속·구간단속 카메라 (안내·안심 공통)'),
+        ('check', 'hud_song_off', False, '곡이 바뀌면 가수 - 제목 5초 (공통)'),
         ('check', 'hud_art_off', False, '앨범 아트'),
-        ('check', 'hud_blink_off', False, '턴 직전 초록 깜빡임'),
-        ('check', 'hud_adas', True, '과속·구간단속 카메라'),
-        ('check', 'hud_cam_yield_off', False, '차의 카메라 경고 때 양보'),
-        ('check', 'hud_arrow_warn_off', False, '과속 때 주황 화살표'),
-        ('check', 'hud_car_move_off', False, '경로 없을 때 차 움직이기'),
         ('check', 'hud_scroll_off', False, '긴 글 흐르기'),
+        ('sub', 'route', '경로 안내중'),
+        ('sub', 'free', '안심 주행중'),
     ]),
-    ('mid', '경로 없을 때 가운데 화면', [
+    ('route', '경로 안내중', [
+        ('sub', 'rt', '상단 표시'),
+        ('sub', 'rb', '하단 표시'),
+    ]),
+    ('rt', '상단 표시', [
+        ('check', 'hud_lanes_off', False, '차로 안내'),
+        ('check', 'hud_eta_off', False, '도착시간·남은거리'),
+        ('check', 'hud_blink_off', False, '턴 직전 초록 깜빡임'),
+        ('check', 'hud_arrow_warn_off', False, '과속 때 주황 화살표'),
+        ('check', 'hud_cam_yield_off', False, '차의 카메라 경고 때 양보'),
+    ]),
+    ('rb', '하단 표시', [
+        ('check', 'hud_next_off', False, '다음 턴'),
+    ]),
+    ('free', '안심 주행중', [
+        ('sub', 'ft', '상단 표시'),
+        ('sub', 'fb', '하단 표시'),
+    ]),
+    ('ft', '상단 표시', [
+        ('check', 'hud_car_move_off', False, '차 움직이기'),
+        ('sub', 'mid', '가운데 화면'),
+    ]),
+    ('fb', '하단 표시', [
+        ('check', 'hud_offnavi_off', False, '동·도로·주행시간'),
+    ]),
+    ('mid', '가운데 화면', [
         ('radio', 'wideview_car', None, '지금 곡 (항상)'),
         ('radio', 'wideview_car', 'chg', '지금 곡 (바뀔 때만)'),
         ('radio', 'wideview_car', 'nil', '비우기'),
@@ -70,11 +92,11 @@ MENU = [
 
 
 def build():
-    """ids: states 20 + 10 per state; rows from 100 (action a, component a+1000, model a+2000, text model a+3000, text id)."""
+    """ids: states 20 + 10 per state; rows from 200 (action a, component a+1000, model a+2000, text model a+3000, text id)."""
     states = {key: 20 + 10 * i for i, (key, _, _) in enumerate(MENU)}
     texts = {1: MENU[0][1]}
     st_text = {}
-    nid = 100
+    nid = 200  # beta.4: states reach 120 (12 states)
     rows = []  # (state key, kind, action, comp, model, tmodel, textid, extra)
     tid = 10
     for key, title, items in MENU:

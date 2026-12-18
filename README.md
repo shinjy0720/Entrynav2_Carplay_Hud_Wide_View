@@ -19,10 +19,14 @@ CarPlay 길안내를 HUD 교차로 칸(250×116)에 **한 장의 그림**으로 
 
 ## iDrive 메뉴 'CP HUD 고급설정' (0.1.0-beta.3~, 시험)
 - NBT Evo CarPlay HUD Wide View 와 같은 줄을 EntryNav2 iDrive 에서 바로 바꾸는 HMI 플러그인 `MiniHudMenu`(`en2wv/menu/`, 우리 코드).
-  - CP HUD 고급설정: CarPlay 길안내 HUD에 표시 · Wide View (HUD) › · 경로 없을 때 가운데 화면 › · 차종·HUD 종류 › · HUD 디버그 로그
-  - Wide View (HUD): Wide View 화면(`en2_wide_off`) · 도착시간·남은거리 · 차로 안내 · 경로 없을 때 동·도로·주행시간 · 곡 5초 · 앨범 아트 ·
-    턴 직전 깜빡임 · 과속·구간단속 카메라(`hud_adas`) · 카메라 경고 때 양보 · 과속 때 주황 화살표 · 차 움직이기 · 긴 글 흐르기
-  - 경로 없을 때 가운데 화면(`wideview_car`): 지금 곡(항상)·바뀔 때만·비우기·F56·F55·F57·F54·F60 / 차종(`hud_car`)
+  - CP HUD 고급설정: CarPlay 길안내 HUD에 표시 · Wide View (HUD) › · 차종·HUD 종류 › · HUD 디버그 로그
+  - Wide View (HUD) (0.1.0-beta.4, NBT Evo Wide View 0.2.0-beta.64 처럼): Wide View 화면(`en2_wide_off`) · 과속·구간단속 카메라
+    (`hud_adas`, 안내·안심 공통) · 곡 5초 (공통) · 앨범 아트 · 긴 글 흐르기 · 경로 안내중 › · 안심 주행중 ›
+    - 경로 안내중 › 상단 표시: 차로 안내 · 도착시간·남은거리 · 턴 직전 깜빡임 · 과속 때 주황 화살표 · 카메라 경고 때 양보
+    - 경로 안내중 › 하단 표시: 다음 턴(`hud_next_off`, Wide View 0.2.0-beta.65)
+    - 안심 주행중 › 상단 표시: 차 움직이기 · 가운데 화면(`wideview_car`: 지금 곡(항상)·바뀔 때만·비우기·F56·F55·F57·F54·F60)
+    - 안심 주행중 › 하단 표시: 동·도로·주행시간
+  - 차종(`hud_car`)
   - 줄마다 `/var/local/data/minihud` 의 설정 파일 하나(앱 설정과 같은 파일). NBT 전용 줄(공조·회전수·기어·계기판·진단)은 없음.
 - 설치: 앱 'EntryNav2 CarPlay HUD' 탭 ③ '메뉴 켜기 (커넥티드 / 미디어)' → `/opt/hmi/data/ro/Plugins/MiniHudMenu` + 재부팅. '메뉴 끄기' 로 지움.
   - 자리: 커넥티드 = NBT Evo 와 같은 insertStateID 50 / focus 7514, 미디어 = entry-aad 의 20 / 2270. 커넥티드에 안 보이면 미디어로.
