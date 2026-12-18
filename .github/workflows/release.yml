@@ -79,7 +79,7 @@ jobs:
           version: 0.17.1
 
       - name: Toolchain
-        run: sudo apt-get update -q && sudo apt-get install -y -q zip mksh qemu-user libc6-armhf-cross >/dev/null
+        run: sudo apt-get update -q && sudo apt-get install -y -q zip mksh qemu-user libc6-armhf-cross llvm >/dev/null
 
       - name: Wide View's generated pictures and glyphs (device/wideview_assets.h)
         shell: bash
@@ -106,6 +106,7 @@ jobs:
           timeout 200 python3 en2wv/test/test_wide.py "$T/dist/en2hud/bin/mini_hud" "$T/sw" "$T/tmp"
           rm -rf "$T/sw" "$T/tmp"; mkdir -p "$T/sw" "$T/tmp"; touch "$T/sw/en2_wide_off"
           timeout 200 python3 installer/tools/en2hud/test/run_test.py "$T/dist/en2hud/bin/mini_hud" "$T/sw" "$T/tmp"
+          python3 en2wv/menu/test/test_menu.py   # the iDrive menu plugin (MiniHudMenu) against a stand-in PluginApp, its XML
 
       - name: ARM test (the car's target, glibc, under qemu)
         shell: bash
@@ -126,6 +127,7 @@ jobs:
           set -euo pipefail
           rm -rf out && mkdir -p out
           bash en2wv/build.sh installer cerary wv out "V${VER}"
+          bash en2wv/menu/build_menu.sh out/en2hud/menu   # the iDrive menu 'CP HUD 고급설정' (the app's "iDrive 메뉴 켜기", a test)
           if strings out/en2hud/bin/mini_hud | grep -E 'rw/carplaymenu|/dev/shmem/'; then echo "NBT path left"; exit 1; fi
 
       - name: Assemble payload
