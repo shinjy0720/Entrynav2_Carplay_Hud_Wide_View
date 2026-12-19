@@ -84,6 +84,7 @@ MENU = [
     ('theme', '테마', [  # 12/19: winter = a snowman left on the divider, snow falling (Wide View 1.0.2, file wideview_theme)
         ('radio', 'wideview_theme', None, '기본'),
         ('radio', 'wideview_theme', 'winter', '겨울 (눈사람·눈)'),
+        ('radio', 'wideview_theme', 'uk', '영국 (웨스트민스터)'),
     ]),
     ('tag', '맨 위 문구', [  # 12/19: the line at the top without a route (file wideview_tag, no file = Made by. Musthav)
         ('radio', 'wideview_tag', None, 'Made by. Musthav'),  # first: no file (mhm.cpp: the first row of a group = no file)
