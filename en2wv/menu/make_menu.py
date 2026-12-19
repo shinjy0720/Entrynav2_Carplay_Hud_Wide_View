@@ -65,6 +65,8 @@ MENU = [
     ('ft', '상단 표시', [
         ('check', 'hud_car_move_off', False, '차 움직이기'),
         ('sub', 'mid', '가운데 화면'),
+        ('sub', 'theme', '테마'),        # 12/19 (Wide View 1.0.2)
+        ('sub', 'tag', '맨 위 문구'),
     ]),
     ('fb', '하단 표시', [
         ('check', 'hud_offnavi_off', False, '동·도로·주행시간'),
@@ -78,6 +80,16 @@ MENU = [
         ('radio', 'wideview_car', 'f57', '컨버터블 (F57)'),
         ('radio', 'wideview_car', 'f54', '클럽맨 (F54)'),
         ('radio', 'wideview_car', 'f60', '컨트리맨 (F60)'),
+    ]),
+    ('theme', '테마', [  # 12/19: winter = a snowman left on the divider, snow falling (Wide View 1.0.2, file wideview_theme)
+        ('radio', 'wideview_theme', None, '기본'),
+        ('radio', 'wideview_theme', 'winter', '겨울 (눈사람·눈)'),
+    ]),
+    ('tag', '맨 위 문구', [  # 12/19: the line at the top without a route (file wideview_tag, no file = Made by. Musthav)
+        ('radio', 'wideview_tag', None, 'Made by. Musthav'),  # first: no file (mhm.cpp: the first row of a group = no file)
+        ('radio', 'wideview_tag', 'off', '없음'),
+        ('radio', 'wideview_tag', 'nn', 'MINI. NOT NORMAL'),
+        ('radio', 'wideview_tag', 'love', 'MINI. BIG LOVE'),
     ]),
     ('car', '차종·HUD 종류', [
         ('radio', 'hud_car', 'mini_hud', 'MINI + HUD'),
