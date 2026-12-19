@@ -23,7 +23,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  WIDEVIEW_REF: v1.0.4
+  WIDEVIEW_REF: v1.0.7
   CERARY: cerary/mini-entrynav2-carplay-hud
   CERARY_PINNED: 459a39beab343bfddbe206394cb545cf1e1c21a7
 
@@ -101,9 +101,10 @@ jobs:
         run: |
           set -euo pipefail
           T=$(mktemp -d); mkdir -p "$T/sw" "$T/tmp"
-          EN2_SW_DIR="$T/sw" EN2_TMP_DIR="$T/tmp" EN2_FAKE_VMOST="$PWD/installer/tools/en2hud/test/fake_vmost.c" \
+          EN2_SW_DIR="$T/sw" EN2_TMP_DIR="$T/tmp" EN2_FAKE_VMOST="$PWD/installer/tools/en2hud/test/fake_vmost.c" EN2_GPS_PATH="$T/gnss.bin" \
             bash en2wv/build.sh installer cerary wv "$T/dist" test native
           timeout 200 python3 en2wv/test/test_wide.py "$T/dist/en2hud/bin/mini_hud" "$T/sw" "$T/tmp"
+          timeout 120 python3 en2wv/test/test_gps.py "$T/dist/en2hud/bin/mini_hud" "$T/sw" "$T/tmp" "$T/gnss.bin" installer/tools/adas/data/cameras.bin
           rm -rf "$T/sw" "$T/tmp"; mkdir -p "$T/sw" "$T/tmp"; touch "$T/sw/en2_wide_off"
           timeout 200 python3 installer/tools/en2hud/test/run_test.py "$T/dist/en2hud/bin/mini_hud" "$T/sw" "$T/tmp"
           python3 en2wv/menu/test/test_menu.py   # the iDrive menu plugin (MiniHudMenu) against a stand-in PluginApp, its XML
@@ -147,8 +148,11 @@ jobs:
             cerary's hud_bridge (mini-entrynav2-carplay-hud @ $CERARY_PINNED, PolyForm Noncommercial 1.0.0).
           - OEM libraries (libvmost*) NOT included: linked against symbol-only stubs, loaded from the head unit's /usr/local/lib.
           - Turn/lane pictures: see NOTICE-art.txt.
+          - cameras.bin: speed/section camera list (Korean public data, see the installer's tools/adas); the position comes from the
+            head unit's own GNSS ring, read only (layout facts as published with Jiraiya43/EntryNav2-Android-Auto; our own code).
           Required Notice: CarPlay->OEM MOST HUD core (c) 2026 cerary (https://github.com/$CERARY)
           NOTICE
+          cp installer/tools/adas/data/cameras.bin "$P/cameras.bin"   # speed cameras, located by the car's GNSS (en2_gps.c)
           cd out
           zip -r -q "mini-en2hud-payload-V${VER}.zip" en2hud
           sha256sum "mini-en2hud-payload-V${VER}.zip" | tee SHA256SUMS.txt
