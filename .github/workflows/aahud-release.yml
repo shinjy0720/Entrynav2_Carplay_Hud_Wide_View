@@ -15,6 +15,11 @@ name: Build Android Auto HUD (EntryNav2) -> release
 
 on:
   workflow_dispatch:
+    inputs:
+      publish:
+        description: "publish the release (false: build and test only)"
+        required: false
+        default: "true"
 
 permissions:
   contents: write
@@ -93,6 +98,7 @@ jobs:
           ls -la dist/aahud/bin
 
       - name: Publish release
+        if: ${{ github.event.inputs.publish != 'false' }}
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.id.outputs.out }}

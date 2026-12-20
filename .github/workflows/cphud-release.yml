@@ -20,6 +20,10 @@ on:
         description: "cerary/mini-entrynav2-carplay-hud ref (비우면 고정 커밋)"
         required: false
         default: ""
+      publish:
+        description: "publish the release (false: build and test only)"
+        required: false
+        default: "true"
 
 permissions:
   contents: write
@@ -95,6 +99,7 @@ jobs:
           ls -la dist/cphud/bin
 
       - name: Publish release
+        if: ${{ github.event.inputs.publish != 'false' }}
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.src.outputs.out }}
