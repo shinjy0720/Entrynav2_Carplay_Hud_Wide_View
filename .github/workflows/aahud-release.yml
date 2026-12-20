@@ -27,7 +27,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout this repo (12/20: moved here from the installer repo) (tools/aahud)
+      - name: Checkout this repo (moved here from the installer repo 12/20) (tools/aahud)
         uses: actions/checkout@v4
 
       - name: Install Zig 0.17.1

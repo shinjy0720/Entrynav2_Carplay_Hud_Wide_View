@@ -58,7 +58,7 @@ jobs:
         with:
           repository: shinjy0720/AA_HUD_CUSTOM
           path: aac
-      - name: Checkout CarPlay HUD Wide View main (tools/adas; 12/20 this workflow moved here from the installer repo)
+      - name: Checkout CarPlay HUD Wide View main (tools/adas, this workflow moved here from the installer repo 12/20)
         uses: actions/checkout@v4
         with:
           repository: shinjy0720/carplay-hud-wide-view
