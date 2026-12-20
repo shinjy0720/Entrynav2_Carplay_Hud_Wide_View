@@ -63,12 +63,12 @@ jobs:
           repository: shinjy0720/AA_HUD_CUSTOM
           path: aac
 
-      - name: The build base (this repo's base/ — en2hud transport, vmost stub, target test, the fonts·pictures·USB script the patch chain reads — + the MINI patch chain and upstream zips)
+      - name: The build base (this repo's tools/ — en2hud transport, vmost stub, target test, the fonts·pictures·USB script the patch chain reads — + the MINI patch chain and upstream zips)
         shell: bash
         run: |
           set -euo pipefail
           rm -rf installer && mkdir -p installer/.github/workflows
-          cp -r base/. installer/
+          cp -r tools installer/
           cp -r cphc/patch cphc/upstream installer/
           cp cphc/.github/workflows/build-hud-release.yml installer/.github/workflows/build-hud-release.yml
           cp -r aac/tools/nbt-aahud installer/tools/
