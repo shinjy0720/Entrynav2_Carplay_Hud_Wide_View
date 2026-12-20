@@ -81,10 +81,30 @@ MENU = [
         ('radio', 'wideview_car', 'f54', '클럽맨 (F54)'),
         ('radio', 'wideview_car', 'f60', '컨트리맨 (F60)'),
     ]),
-    ('theme', '테마', [  # 12/19: winter = a snowman left on the divider, snow falling (Wide View 1.0.2, file wideview_theme)
+    # 12/19 테마(file wideview_theme). 12/20 (the user): 기본 + 봄/여름/가을/겨울 › 둘 중 하나 (Wide View 1.0.8: 계절 테마 6개,
+    # 겨울 둘에 눈). '기본' 이 이 묶음의 첫 줄(= 파일 없음, mhm.cpp) — 계절 목록은 뒤에 둠
+    ('theme', '테마', [
         ('radio', 'wideview_theme', None, '기본'),
-        ('radio', 'wideview_theme', 'winter', '겨울 (눈사람·눈)'),
-        ('radio', 'wideview_theme', 'uk', '영국 (웨스트민스터)'),
+        ('sub', 'th_spring', '봄'),
+        ('sub', 'th_summer', '여름'),
+        ('sub', 'th_autumn', '가을'),
+        ('sub', 'th_winter', '겨울'),
+    ]),
+    ('th_spring', '봄', [
+        ('radio', 'wideview_theme', 'tokyo', '봄 - 도쿄'),
+        ('radio', 'wideview_theme', 'hanok', '봄 - 벚꽃 한옥'),
+    ]),
+    ('th_summer', '여름', [
+        ('radio', 'wideview_theme', 'beach', '여름 - 해변'),
+        ('radio', 'wideview_theme', 'nyc', '여름 - 뉴욕'),
+    ]),
+    ('th_autumn', '가을', [
+        ('radio', 'wideview_theme', 'ginkgo', '가을 - 은행나무 공원'),
+        ('radio', 'wideview_theme', 'country', '가을 - 시골 마을'),
+    ]),
+    ('th_winter', '겨울', [
+        ('radio', 'wideview_theme', 'winter', '겨울 - 눈 덮인 마을'),
+        ('radio', 'wideview_theme', 'uk', '겨울 - 웨스트민스터'),
     ]),
     ('tag', '맨 위 문구', [  # 12/19: the line at the top without a route (file wideview_tag, no file = Made by. Musthav)
         ('radio', 'wideview_tag', None, 'Made by. Musthav'),  # first: no file (mhm.cpp: the first row of a group = no file)
