@@ -14,6 +14,10 @@ on:
       version:
         description: "version (e.g. 0.1.0-beta.2); empty = VERSION"
         required: false
+      publish:
+        description: "publish the release (false: build and test only)"
+        required: false
+        default: "true"
 
 permissions:
   contents: write
@@ -40,11 +44,12 @@ jobs:
           ref: ${{ env.WIDEVIEW_REF }}
           path: wv
 
-      - name: Checkout MINI-Custom-App-Installer (tools/en2hud, the base)
+      - name: Checkout CarPlay HUD Wide View main (the camera DB and art notice, tools/; 12/20: no installer checkout)
         uses: actions/checkout@v4
         with:
-          repository: shinjy0720/MINI-Custom-App-Installer
-          path: installer
+          repository: shinjy0720/carplay-hud-wide-view
+          path: wvtools
+          sparse-checkout: tools
 
       - name: Checkout Carplay_Hud_Custom (the MINI patch chain, upstream zips)
         uses: actions/checkout@v4
@@ -58,13 +63,16 @@ jobs:
           repository: shinjy0720/AA_HUD_CUSTOM
           path: aac
 
-      - name: Overlay the split-out sources on the installer checkout
+      - name: The build base (this repo's base/ — en2hud transport, vmost stub, target test, the fonts·pictures·USB script the patch chain reads — + the MINI patch chain and upstream zips)
         shell: bash
         run: |
           set -euo pipefail
+          rm -rf installer && mkdir -p installer/.github/workflows
+          cp -r base/. installer/
           cp -r cphc/patch cphc/upstream installer/
           cp cphc/.github/workflows/build-hud-release.yml installer/.github/workflows/build-hud-release.yml
           cp -r aac/tools/nbt-aahud installer/tools/
+          cp -r wvtools/tools/adas installer/tools/   # the camera DB and the query code the patch chain puts in (adas_query.h)
 
       - name: Clone cerary (vmost API header)
         shell: bash
@@ -164,6 +172,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          if [ "${{ github.event.inputs.publish }}" = false ]; then echo "publish=false: build and test only"; exit 0; fi
           TAG="en2wv-V${VER}"
           gh release create "$TAG" "out/mini-en2hud-payload-V${VER}.zip" "out/SHA256SUMS.txt" --repo "$GITHUB_REPOSITORY" \
             --prerelease --target "$GITHUB_SHA" \
