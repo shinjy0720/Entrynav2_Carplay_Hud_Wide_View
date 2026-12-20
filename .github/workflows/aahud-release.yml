@@ -62,7 +62,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          REF=409bd08b0ccb0eb5fa7f68a33b1d46145b189d7b
+          REF=459a39beab343bfddbe206394cb545cf1e1c21a7   # 409bd08 는 원작자 저장소 히스토리 재작성으로 사라짐(cphud 와 같은 커밋으로)
           git clone https://github.com/cerary/mini-entrynav2-carplay-hud cerary-src
           git -C cerary-src checkout "$REF"
           echo "sha=$(git -C cerary-src rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
