@@ -1,7 +1,17 @@
+**한국어** · [English](README.en.md)
+
 # EntryNav2 CarPlay HUD Wide View
 
 CarPlay HUD Wide View(NBT EVO용, [carplay-hud-wide-view](https://github.com/shinjy0720/carplay-hud-wide-view))를 **EntryNav2(MINI F5x)** HUD 에 옮긴 것.
 CarPlay 길안내를 HUD 교차로 칸(250×116)에 **한 장의 그림**으로 그립니다: 화살표, 거리, 도로명, 도착시간·남은 거리, 차선, 회전 직전 깜빡임.
+
+- **지금 버전: 0.1.0-beta.17** (시험판, 바탕 Wide View `v1.0.16`) · 태그 `en2wv-V<버전>`
+- 설치: [MINI Custom App Installer](https://github.com/shinjy0720/MINI-Custom-App-Installer) → EntryNav2 → **EntryNav2 CarPlay HUD** 탭 → Wide View.
+- 실차 확인 전인 부분이 있습니다(아래 "모르는 것").
+
+## 과속카메라 (차 GPS, 0.1.0-beta.8~)
+- 차 GPS 를 `/dev/shm/Shm_GnsssvGpsInfo` 에서 읽기만 합니다(두 번 읽어 같을 때만, 5초 지나면 무효). payload 의 `cameras.bin` 으로 카메라·구간단속을 그림.
+- 길안내 중과 `hud_en2_idle`(경로 없을 때 화면) 켰을 때 보입니다. GPS 가 없는 차는 카메라가 안 뜹니다.
 
 ## 구조
 - 그리기: MINI 커스텀 CarPlay HUD와 같은 소스(nbtevo-carplay-advanced 1.6.5 + MINI 패치) 위에 Wide View 그림(`device/hud_wide.py`, 고정 태그).
