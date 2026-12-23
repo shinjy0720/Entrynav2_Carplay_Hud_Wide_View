@@ -5,7 +5,7 @@
 CarPlay HUD Wide View(NBT EVO용, [carplay-hud-wide-view](https://github.com/shinjy0720/carplay-hud-wide-view))를 **EntryNav2(MINI F5x)** HUD 에 옮긴 것.
 CarPlay 길안내를 HUD 교차로 칸(250×116)에 **한 장의 그림**으로 그립니다: 화살표, 거리, 도로명, 도착시간·남은 거리, 차선, 회전 직전 깜빡임.
 
-- **지금 버전: 0.1.0-beta.17** (시험판, 바탕 Wide View `v1.0.16`) · 태그 `en2wv-V<버전>`
+- **지금 버전: 0.1.0-beta.18** (시험판, 바탕 Wide View `v1.0.21`) · 태그 `en2wv-V<버전>`
 - 설치: [MINI Custom App Installer](https://github.com/shinjy0720/MINI-Custom-App-Installer) → EntryNav2 → **EntryNav2 CarPlay HUD** 탭 → Wide View.
 - 실차 확인 전인 부분이 있습니다(아래 "모르는 것").
 
