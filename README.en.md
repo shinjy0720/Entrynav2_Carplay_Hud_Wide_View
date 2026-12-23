@@ -5,7 +5,7 @@
 CarPlay HUD Wide View (for NBT Evo, [Carplay-Hud-Wide-View](https://github.com/shinjy0720/Carplay-Hud-Wide-View)) moved to the HUD of **EntryNav2 (MINI F5x)**.
 It draws CarPlay route guidance as **one picture** in the HUD's junction-view slot (250 × 116): arrow, distance, road name, arrival time and remaining distance, lanes, a blink before the turn.
 
-- **Current version: 0.1.0-beta.17** (test release, based on Wide View `v1.0.16`) · tag `en2wv-V<version>`
+- **Current version: 0.1.0-beta.18** (test release, based on Wide View `v1.0.21`) · tag `en2wv-V<version>`
 - Installing: [MINI Custom App Installer](https://github.com/shinjy0720/MINI-Custom-App-Installer) → EntryNav2 → **EntryNav2 CarPlay HUD** tab → Wide View.
 - Some parts are not yet confirmed in a car (see "Not known yet").
 
