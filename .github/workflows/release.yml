@@ -27,7 +27,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  WIDEVIEW_REF: v1.0.25
+  WIDEVIEW_REF: v1.0.27
   CERARY: cerary/mini-entrynav2-carplay-hud
   CERARY_PINNED: 459a39beab343bfddbe206394cb545cf1e1c21a7
 
