@@ -51,7 +51,8 @@ MENU = [
     ('rt', '상단 표시', [
         ('check', 'hud_lanes_off', False, '차로 안내'),
         ('check', 'hud_eta_off', False, '도착시간·남은거리'),
-        ('check', 'hud_blink_off', False, '턴 직전 초록 깜빡임'),
+        ('check', 'hud_glow_off', False, '화살표 글로우 (거리별 색)'),  # 1.1.1 (Wide View 1.0.31, NBT Evo's row)
+        ('check', 'hud_blink_off', False, '턴 직전 초록 깜빡임 (글로우 끌 때만)'),
         ('check', 'hud_arrow_warn_off', False, '과속 때 주황 화살표'),
         ('check', 'hud_cam_yield_off', False, '차의 카메라 경고 때 양보'),
     ]),

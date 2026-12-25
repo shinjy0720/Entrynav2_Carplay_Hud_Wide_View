@@ -13,7 +13,7 @@ It draws CarPlay route guidance as **one picture** in the HUD's junction-view sl
 
 The same picture as the NBT Evo edition (CP Wide View). Every situation, shot in the CP simulator:
 
-- **Arrow glow** (base 1.0.31+): the outline's colour by the distance left (blue → yellow-green → amber → orange → red), on by default; with it on there is no green blink before the turn. To turn it off: the file `/var/local/data/minihud/hud_glow_off` (no EntryNav2 menu row yet)
+- **Arrow glow** (base 1.0.31+): the outline's colour by the distance left (blue → yellow-green → amber → orange → red), on by default; with it on there is no green blink before the turn. Turned off with the menu's 경로 안내중 › 상단 표시 › 화살표 글로우 row (the file `hud_glow_off`)
 - Average-speed zones over the whole top, the lanes in the next-turn row
 - Speed cameras (larger with 3 lanes or fewer), up to 8 lanes, long road names sliding at 16 px
 - No route (`hud_en2_idle`): larger cameras and zones, song or car, seasonal themes

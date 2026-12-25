@@ -54,6 +54,16 @@ for fn in ("bool wideRound(const Guide &g) {\n", "bool wideFree() {\n"):
     if glue.count(fn) != 1:
         sys.exit(f"patch_en2_wide: wideview.h: {fn!r} not found once")
     glue = glue.replace(fn, fn + "  if (!g_wvJv1)  // EntryNav2: no junction view of ours: hud.h draws (en2hud)\n    return false;\n")
+# 1.1.1 (the user 12/25): the arrow glow (Wide View 1.0.31) as NBT Evo's: switch hud_glow_off (the menu row 화살표 글로우), and with
+# the glow on no green blink before the turn (NBT Evo's v2/rgwide.cpp does the same; the 1.6 glue never read the switch)
+for old, new in (
+        ('    g_wideOpts.blink = !readSwitch("hud_blink_off", 0, 0);\n',
+         '    g_wideOpts.blink = !readSwitch("hud_blink_off", 0, 0);\n'
+         '    wv::g_glow = !readSwitch("hud_glow_off", 0, 0);  // EntryNav2 1.1.1: the arrow glow (menu, ticked by default)\n'),
+        ('    v.blink = on && turn && m <= 50;\n', '    v.blink = on && !wv::g_glow && turn && m <= 50;  // EntryNav2 1.1.1: not with the glow\n')):
+    if glue.count(old) != 1:
+        sys.exit(f"patch_en2_wide: wideview.h glue: {old.strip()!r} not found once")
+    glue = glue.replace(old, new)
 wv.write_text(head + glue, encoding="utf-8")
 
 # ---- hud.h: the no-route picture only with a junction view
