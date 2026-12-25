@@ -5,9 +5,20 @@
 CarPlay HUD Wide View(NBT EVO용, [carplay-hud-wide-view](https://github.com/shinjy0720/carplay-hud-wide-view))를 **EntryNav2(MINI F5x)** HUD 에 옮긴 것.
 CarPlay 길안내를 HUD 교차로 칸(250×116)에 **한 장의 그림**으로 그립니다: 화살표, 거리, 도로명, 도착시간·남은 거리, 차선, 회전 직전 깜빡임.
 
-- **지금 버전: 1.1.0** (바탕 Wide View `v1.1.0`) · 태그 `en2wv-V<버전>`
+- **지금 버전: 1.1.1** (바탕 Wide View `v1.1.1`) · 태그 `en2wv-V<버전>`
 - 설치: [MINI Custom App Installer](https://github.com/shinjy0720/MINI-Custom-App-Installer) → EntryNav2 → **EntryNav2 CarPlay HUD** 탭 → Wide View.
 - 실차 확인 전인 부분이 있습니다(아래 "모르는 것").
+
+## 보여 주는 것
+
+NBT Evo 판(CP Wide View)과 같은 그림입니다. 상황별 그림(CP 레포 시뮬레이터):
+
+- **화살표 글로우**(바탕 1.0.31~): 남은 거리별 테두리 색(파랑 → 연두 → 주황 → 진주황 → 빨강), 기본 켜짐. 켜져 있으면 턴 직전 초록 깜빡임은 안 나옵니다. 끄려면 `/var/local/data/minihud/hud_glow_off` 파일(EntryNav2 메뉴에는 아직 줄 없음)
+- 구간단속: 위쪽 전체에 큰 표지·구간 평균·남은 구간, 차선은 다음 턴 줄 자리
+- 과속카메라(차로 3개 이하면 크게), 차로 8개까지, 긴 도로명 16 px 흐름
+- 안심주행(`hud_en2_idle`): 카메라·구간 크게, 곡·차 그림, 계절 테마
+
+![상황별 그림](https://raw.githubusercontent.com/shinjy0720/Carplay-Hud-Wide-View/main/docs/images/wideview-0.2-situations.png)
 
 ## 과속카메라 (차 GPS, 0.1.0-beta.8~)
 - 차 GPS 를 `/dev/shm/Shm_GnsssvGpsInfo` 에서 읽기만 합니다(두 번 읽어 같을 때만, 5초 지나면 무효). payload 의 `cameras.bin` 으로 카메라·구간단속을 그림.
