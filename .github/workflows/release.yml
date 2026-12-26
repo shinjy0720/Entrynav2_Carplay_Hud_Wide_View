@@ -139,6 +139,23 @@ jobs:
           bash en2wv/menu/build_menu.sh out/en2hud/menu   # the iDrive menu 'CP HUD 고급설정' (the app's "iDrive 메뉴 켜기", a test)
           if strings out/en2hud/bin/mini_hud | grep -E 'rw/carplaymenu|/dev/shmem/'; then echo "NBT path left"; exit 1; fi
 
+      - name: Build the base package (cerary CarPlay side, unmodified) into the same payload
+        # 12/26 user: "Wide View 만 설치해도 되게" — the app installs cphud/ first when it is missing or another version
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash tools/cphud/build-cphud.sh "$PWD/cerary" "$PWD/out"
+          CS=$(git -C cerary rev-parse --short HEAD)
+          printf 'cphud-%s\n' "$CS" > out/cphud/VERSION.txt
+          cat > out/cphud/NOTICE.txt <<EOF2
+          Required Notice: CarPlay->OEM MOST HUD core (c) 2026 cerary
+          Source: https://github.com/$CERARY  @ $CS
+          Cross-compiled unmodified for the MINI Custom App Installer (bundled with EntryNav2 CarPlay HUD Wide View). OEM libraries
+          NOT included (linked against symbol-only stubs; resolved at runtime from the head unit's /usr/local/lib).
+          Licensed under PolyForm Noncommercial 1.0.0 (see LICENSE). Not for sale.
+          EOF2
+          ls -la out/cphud/bin
+
       - name: Assemble payload
         shell: bash
         run: |
@@ -162,7 +179,7 @@ jobs:
           NOTICE
           cp installer/tools/adas/data/cameras.bin "$P/cameras.bin"   # speed cameras, located by the car's GNSS (en2_gps.c)
           cd out
-          zip -r -q "mini-en2hud-payload-V${VER}.zip" en2hud
+          zip -r -q "mini-en2hud-payload-V${VER}.zip" en2hud cphud
           sha256sum "mini-en2hud-payload-V${VER}.zip" | tee SHA256SUMS.txt
           ls -la en2hud en2hud/bin
 
@@ -184,4 +201,4 @@ jobs:
           gh release create "$TAG" "out/mini-en2hud-payload-V${VER}.zip" "out/SHA256SUMS.txt" --repo "$GITHUB_REPOSITORY" \
             --prerelease --target "$GITHUB_SHA" \
             --title "EntryNav2 CarPlay HUD Wide View V${VER}" \
-            --notes "CarPlay HUD Wide View(교차로 칸 한 장 그림: 화살표·거리·도로명·도착시간·차선)를 EntryNav2 HUD 에. cerary 렌더러(hud_bridge) 자리에서 돌고, 제거하면 cerary 렌더러로 돌아감. HUD 가 TopFrame3/교차로 칸을 안 주면 en2hud 그림으로. 앱 'EntryNav2 CarPlay HUD' 탭 ③에서 RAM 설치로 먼저 시험. 시험 단계(실차 확인 전). Wide View ${WIDEVIEW_REF}."
+            --notes "CarPlay HUD Wide View(교차로 칸 한 장 그림: 화살표·거리·도로명·도착시간·차선)를 EntryNav2 HUD 에. 기본 패키지(cerary CarPlay 연결·서비스, $(cat out/cphud/VERSION.txt))가 같이 들어 있어 이것 하나만 설치하면 됨. cerary 렌더러(hud_bridge) 자리에서 돌고, 제거하면 cerary 렌더러로 돌아감. HUD 가 TopFrame3/교차로 칸을 안 주면 en2hud 그림으로. 앱 'EntryNav2 CarPlay HUD' 탭 ③에서 RAM 설치로 먼저 시험. 시험 단계(실차 확인 전). Wide View ${WIDEVIEW_REF}."
