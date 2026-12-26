@@ -29,7 +29,7 @@ concurrency:
 env:
   WIDEVIEW_REF: v1.1.1
   CERARY: cerary/mini-entrynav2-carplay-hud
-  CERARY_PINNED: 459a39beab343bfddbe206394cb545cf1e1c21a7
+  CERARY_PINNED: 45a10ab18e651e0a4fe588f0f195fb63a410b874  # v0.15.8
 
 jobs:
   build:

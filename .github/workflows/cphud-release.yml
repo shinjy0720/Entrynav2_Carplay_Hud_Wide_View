@@ -34,7 +34,7 @@ concurrency:
 
 env:
   UPSTREAM: cerary/mini-entrynav2-carplay-hud
-  PINNED: 459a39beab343bfddbe206394cb545cf1e1c21a7  # 409bd08 은 원작자 저장소 히스토리 재작성으로 사라짐
+  PINNED: 45a10ab18e651e0a4fe588f0f195fb63a410b874  # v0.15.8(12/26): 부팅 순서 경합 고친 CARPLAY drop-in, 무선 길안내 요청 재시도 5번, 재연결 안전. 이전 459a39b
 
 jobs:
   build:
