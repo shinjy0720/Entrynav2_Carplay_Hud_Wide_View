@@ -9,7 +9,7 @@ on:
       pattern:
         description: "태그 정규식"
         required: true
-        default: "^(cphud|aahud|en2hud)-"
+        default: "^(cphud|en2hud)-"
 
 permissions:
   contents: write
