@@ -1,0 +1,102 @@
+name: Repack EntryNav2 Android Auto (Korean) -> release
+
+# Jiraiya43/EntryNav2-Android-Auto 공식 릴리스의 설치 아카이브(…-armhf.tar)를 받아 SHA-256 을 확인하고,
+# iDrive 메뉴에 한국어(ko-KR.txt, ko.txt)를 넣어 다시 묶어 "en2aa-<버전>" 릴리스로 올린다.
+# 실행 파일은 바이트 그대로(리빌드 없음). 설치는 앱의 "EntryNav2 AA" 탭이 이 릴리스를 받는다.
+#
+#   entrynav2-android-auto-<원본 버전>-armhf.tar   (MD5SUMS 다시 만듦, UPDATE/UPDATE.sig 뺌, NOTICE.txt 추가)
+#   SHA256SUMS.txt
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "our version (e.g. 1.0.0) -> tag en2aa-<version>"
+        required: true
+      tag:
+        description: "upstream tag (empty = latest stable, e.g. v1.1.0)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: en2aa
+  cancel-in-progress: false
+
+env:
+  UPSTREAM: Jiraiya43/EntryNav2-Android-Auto
+
+jobs:
+  repack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve upstream release
+        id: rel
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IN_TAG: ${{ github.event.inputs.tag }}
+          IN_VER: ${{ github.event.inputs.version }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -n "$IN_TAG" ]; then TAG="$IN_TAG"
+          else TAG=$(gh api "repos/$UPSTREAM/releases/latest" -q .tag_name); fi
+          case "$TAG" in *[!A-Za-z0-9._-]*|"") echo "이상한 태그: $TAG"; exit 1 ;; esac
+          [[ "$IN_VER" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "버전은 1.0.0 처럼 숫자.숫자.숫자: $IN_VER"; exit 1; }
+          OUT="en2aa-$IN_VER"
+          if gh api "repos/$GITHUB_REPOSITORY/releases/tags/$OUT" >/dev/null 2>&1; then
+            echo "$OUT 릴리스가 이미 있습니다 — 버전을 올려 주세요."; exit 1
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"; echo "ver=$IN_VER" >> "$GITHUB_OUTPUT"; echo "out=$OUT" >> "$GITHUB_OUTPUT"
+          echo "upstream $TAG -> $OUT"
+
+      - name: Download + verify upstream archive
+        id: dl
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.rel.outputs.tag }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf in && mkdir in
+          gh api "repos/$UPSTREAM/releases/tags/$TAG" > rel.json
+          NAME=$(python3 -c "import json;a=[x for x in json.load(open('rel.json'))['assets'] if x['name'].endswith('-armhf.tar')];print(a[0]['name'] if len(a)==1 else '')")
+          [[ "$NAME" =~ ^entrynav2-android-auto-[0-9A-Za-z.+-]+-armhf\.tar$ ]] || { echo "설치 아카이브(-armhf.tar)를 하나로 찾지 못함: '$NAME'"; exit 1; }
+          gh release download "$TAG" -R "$UPSTREAM" -p "$NAME" -D in
+          WANT=$(python3 -c "import json,sys;print([x.get('digest') or '' for x in json.load(open('rel.json'))['assets'] if x['name']==sys.argv[1]][0].replace('sha256:',''))" "$NAME")
+          GOT=$(sha256sum "in/$NAME" | cut -d' ' -f1)
+          if [ -n "$WANT" ]; then [ "$WANT" = "$GOT" ] || { echo "SHA-256 불일치"; exit 1; }; echo "SHA-256 OK $GOT"
+          else echo "경고: GitHub digest 없음 ($GOT) — 안의 MD5SUMS 로 확인"; fi
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+
+      - name: Repack with Korean menu
+        env:
+          NAME: ${{ steps.dl.outputs.name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf out
+          python3 -I tools/en2aa/repack_ko.py "in/$NAME" out
+          (cd out && sha256sum "$NAME" | tee SHA256SUMS.txt)
+          tar tvf "out/$NAME"
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.rel.outputs.out }}
+          name: EntryNav2 Android Auto 한글 ${{ steps.rel.outputs.ver }} (원본 ${{ steps.rel.outputs.tag }})
+          prerelease: false
+          make_latest: false
+          body: |
+            EntryNav2 Android Auto (Jiraiya43) **${{ steps.rel.outputs.tag }}** 공식 설치 아카이브에 iDrive 한국어 메뉴(ko-KR.txt, ko.txt)를 넣어 다시 묶었습니다.
+            실행 파일은 원본과 바이트까지 같습니다(리빌드 없음). MD5SUMS 는 다시 만들었고, 개발자 서명(UPDATE/UPDATE.sig)은 맞지 않게 되어 뺐습니다 — MINI Custom App Installer 의 'EntryNav2 AA' 탭으로 설치하세요(USB 스틱 업데이트용 아님).
+
+            Required Notice: Copyright (c) 2026 Jiraiya43 - EntryNav2 Android Auto (https://github.com/Jiraiya43/EntryNav2-Android-Auto)
+            PolyForm Noncommercial 1.0.0 — 무료, 판매 금지.
+          files: |
+            out/${{ steps.dl.outputs.name }}
+            out/SHA256SUMS.txt
