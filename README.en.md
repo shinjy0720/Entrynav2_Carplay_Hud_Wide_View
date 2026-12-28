@@ -5,7 +5,7 @@
 CarPlay HUD Wide View (for NBT Evo, [Carplay-Hud-Wide-View](https://github.com/shinjy0720/Carplay-Hud-Wide-View)) moved to the HUD of **EntryNav2 (MINI F5x)**.
 It draws CarPlay route guidance as **one picture** in the HUD's junction-view slot (250 × 116): arrow, distance, road name, arrival time and remaining distance, lanes, a blink before the turn.
 
-- **Current version: 1.1.1** (test release, based on Wide View `v1.1.1`) · tag `en2wv-V<version>`
+- **Current version: 1.1.6** (based on Wide View `v1.1.31`) · tag `en2wv-V<version>`
 - Installing: [MINI Custom App Installer](https://github.com/shinjy0720/MINI-Custom-App-Installer) → EntryNav2 → **EntryNav2 CarPlay HUD** tab → Wide View.
 - Some parts are not yet confirmed in a car (see "Not known yet").
 
@@ -15,7 +15,8 @@ The same picture as the NBT Evo edition (CP Wide View). Every situation, shot in
 
 - **Arrow glow** (base 1.0.31+): the outline's colour by the distance left (blue → yellow-green → amber → orange → red), on by default; with it on there is no green blink before the turn. Turned off with the menu's 경로 안내중 › 상단 표시 › 화살표 글로우 row (the file `hud_glow_off`)
 - Average-speed zones over the whole top, the lanes in the next-turn row
-- Speed cameras (larger with 3 lanes or fewer), up to 8 lanes, long road names sliding at 16 px
+- Junction pictures (tunnel, underpass, overpass, bridge, toll gate; base 1.1.27+), fork arrows (1.1.30+), up to 8 lanes (with the direction TMAP highlights, 1.1.29+), long road names sliding at 16 px
+- Speed cameras (the car's GPS + cameras.bin, below; the NBT edition's app-screen reading is not on EntryNav2 yet — being looked into with the installer's "screen capture test")
 - No route (`hud_en2_idle`): larger cameras and zones, song or car, seasonal themes
 
 ![Every situation](https://raw.githubusercontent.com/shinjy0720/Carplay-Hud-Wide-View/main/docs/images/wideview-0.2-situations.png)
