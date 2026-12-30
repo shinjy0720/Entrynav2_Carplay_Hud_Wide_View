@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # en2wv/build.sh <base> <cerary> <wide view> <dist> [version] [target]
-#   base      : MINI-Custom-App-Installer checkout with the split-out sources put back (patch/, upstream/, tools/nbt-aahud)
+#   base      : MINI_Custom_Installer checkout with the split-out sources put back (patch/, upstream/, tools/nbt-aahud)
 #   cerary    : cerary/mini-entrynav2-carplay-hud checkout (include/vmost_api.h)
-#   wide view : shinjy0720/Carplay-Hud-Wide-View checkout (device/: the Wide View renderer and its 1.6 glue)
+#   wide view : shinjy0720/MINI_CP_Wide_View checkout (device/: the Wide View renderer and its 1.6 glue)
 #   dist      : output; dist/en2hud/bin/mini_hud
 #   target    : as build-en2hud.sh (default the car's ARMv7; "native" for the host tests)
 # The same plugin source as the MINI custom CarPlay HUD (1.6.5 + the MINI patch chain), Wide View on it (device/hud_wide.py), then

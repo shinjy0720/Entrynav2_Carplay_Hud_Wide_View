@@ -5,7 +5,7 @@ the entry icon and the manifest.
 
     python3 en2wv/menu/make_menu.py <out dir>
 
-The rows are NBT Evo's CarPlay HUD Wide View menu (Carplay-Hud-Wide-View v2/menu20.py) as far as the EntryNav2 renderer (mini_hud:
+The rows are NBT Evo's CarPlay HUD Wide View menu (MINI_CP_Wide_View v2/menu20.py) as far as the EntryNav2 renderer (mini_hud:
 the MINI 1.6.5 chain + Wide View 0.1 glue) has them: its switch files in /var/local/data/minihud. NBT-only rows (climate, rev
 counter, gear, cluster selection, diagnostic probe) are not here: EntryNav2 has none of that.
 """

@@ -200,5 +200,5 @@ jobs:
           fi
           gh release create "$TAG" "out/mini-en2hud-payload-V${VER}.zip" "out/SHA256SUMS.txt" --repo "$GITHUB_REPOSITORY" \
             --prerelease --target "$GITHUB_SHA" \
-            --title "EntryNav2 CarPlay HUD Wide View V${VER}" \
+            --title "MINI_EN2_CP_Wide_View v${VER}" \
             --notes "CarPlay HUD Wide View(교차로 칸 한 장 그림: 화살표·거리·도로명·도착시간·차선)를 EntryNav2 HUD 에. 기본 패키지(cerary CarPlay 연결·서비스, $(cat out/cphud/VERSION.txt))가 같이 들어 있어 이것 하나만 설치하면 됨. cerary 렌더러(hud_bridge) 자리에서 돌고, 제거하면 cerary 렌더러로 돌아감. HUD 가 TopFrame3/교차로 칸을 안 주면 en2hud 그림으로. 앱 'EntryNav2 CarPlay HUD' 탭 ③에서 RAM 설치로 먼저 시험. 시험 단계(실차 확인 전). Wide View ${WIDEVIEW_REF}."
