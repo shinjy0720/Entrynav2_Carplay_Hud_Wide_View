@@ -2,11 +2,11 @@
 
 # EntryNav2 CarPlay HUD Wide View
 
-CarPlay HUD Wide View (for NBT Evo, [Carplay-Hud-Wide-View](https://github.com/shinjy0720/Carplay-Hud-Wide-View)) moved to the HUD of **EntryNav2 (MINI F5x)**.
+CarPlay HUD Wide View (for NBT Evo, [MINI_CP_Wide_View](https://github.com/shinjy0720/MINI_CP_Wide_View)) moved to the HUD of **EntryNav2 (MINI F5x)**.
 It draws CarPlay route guidance as **one picture** in the HUD's junction-view slot (250 × 116): arrow, distance, road name, arrival time and remaining distance, lanes, a blink before the turn.
 
 - **Current version: 1.1.6** (based on Wide View `v1.1.31`) · tag `en2wv-V<version>`
-- Installing: [MINI Custom App Installer](https://github.com/shinjy0720/MINI-Custom-App-Installer) → EntryNav2 → **EntryNav2 CarPlay HUD** tab → Wide View.
+- Installing: [MINI Custom App Installer](https://github.com/shinjy0720/MINI_Custom_Installer) → EntryNav2 → **EntryNav2 CarPlay HUD** tab → Wide View.
 - Some parts are not yet confirmed in a car (see "Not known yet").
 
 ## What it shows
@@ -19,7 +19,7 @@ The same picture as the NBT Evo edition (CP Wide View). Every situation, shot in
 - Speed cameras (the car's GPS + cameras.bin, below; the NBT edition's app-screen reading is not on EntryNav2 yet — being looked into with the installer's "screen capture test")
 - No route (`hud_en2_idle`): larger cameras and zones, song or car, seasonal themes
 
-![Every situation](https://raw.githubusercontent.com/shinjy0720/Carplay-Hud-Wide-View/main/docs/images/wideview-0.2-situations.png)
+![Every situation](https://raw.githubusercontent.com/shinjy0720/MINI_CP_Wide_View/main/docs/images/wideview-0.2-situations.png)
 
 ## Speed cameras (the car's GPS, 0.1.0-beta.8+)
 - The car's GPS is only read, from `/dev/shm/Shm_GnsssvGpsInfo` (two equal reads, stale after 5 s). Cameras and average-speed zones come from the payload's `cameras.bin`.
